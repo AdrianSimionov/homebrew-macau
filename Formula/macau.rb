@@ -17,7 +17,11 @@ class Macau < Formula
   depends_on :macos
 
   def install
-    bin.install "macau"
+    if Hardware::CPU.arm?
+      bin.install "macau-arm64" => "macau"
+    else
+      bin.install "macau-x86_64" => "macau"
+    end
   end
 
   test do
